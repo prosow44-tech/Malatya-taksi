@@ -241,32 +241,33 @@
 
         /* PWA BİLDİRİM BARI (ALT KISIM) */
         .pwa-banner {
-            position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
-            width: calc(100% - 100px); max-width: 430px; background: rgba(15, 15, 15, 0.96);
-            border: 1.5px solid var(--taxi-yellow); border-radius: 20px; padding: 10px 12px;
-            display: flex; align-items: center; gap: 10px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.85), 0 0 15px rgba(255, 202, 8, 0.2);
+            position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+            width: calc(100% - 96px); max-width: 540px; background: rgba(15, 15, 15, 0.96);
+            border: 2px solid var(--taxi-yellow); border-radius: 22px; padding: 14px 16px;
+            display: flex; align-items: center; gap: 14px;
+            box-shadow: 0 12px 34px rgba(0, 0, 0, 0.9), 0 0 20px rgba(255, 202, 8, 0.25);
             z-index: 9990; box-sizing: border-box; transition: opacity 0.2s ease, transform 0.2s ease;
         }
         .pwa-banner.hidden { opacity: 0; pointer-events: none; transform: translate(-50%, 20px); }
         .pwa-icon-box {
-            width: 42px; height: 48px; background: var(--taxi-yellow); border-radius: 11px;
-            display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 0 12px rgba(255, 202, 8, 0.45);
+            width: 50px; height: 50px; background: var(--taxi-yellow); border-radius: 14px;
+            display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 0 14px rgba(255, 202, 8, 0.45);
         }
-        .pwa-icon-inner { width: 26px; height: 34px; background: #ffffff; border-radius: 6px; display: flex; align-items: center; justify-content: center; }
-        .pwa-icon-inner svg { width: 16px; height: 16px; stroke: #f59e0b; stroke-width: 3; }
+        .pwa-icon-inner { width: 30px; height: 34px; background: #ffffff; border-radius: 8px; display: flex; align-items: center; justify-content: center; }
+        .pwa-icon-inner svg { width: 19px; height: 19px; stroke: #f59e0b; stroke-width: 3; }
         .pwa-content { flex: 1; min-width: 0; text-align: left; }
-        .pwa-title { font-size: 14px; font-weight: 900; color: #ffffff; margin: 0 0 2px 0; line-height: 1.2; }
-        .pwa-desc { font-size: 11px; font-weight: 600; color: #d1d5db; margin: 0; line-height: 1.25; }
+        .pwa-title { font-size: 16px; font-weight: 900; color: #ffffff; margin: 0 0 3px 0; line-height: 1.2; }
+        .pwa-desc { font-size: 12.5px; font-weight: 600; color: #d1d5db; margin: 0; line-height: 1.3; }
         .pwa-install-btn {
             background: linear-gradient(135deg, var(--taxi-yellow), var(--taxi-orange)); color: #000000;
-            border: none; border-radius: 12px; padding: 9px 12px; font-size: 11.5px; font-weight: 900;
-            cursor: pointer; white-space: nowrap; flex-shrink: 0; box-shadow: 0 4px 12px rgba(255, 202, 8, 0.35);
+            border: none; border-radius: 14px; padding: 12px 18px; font-size: 13px; font-weight: 900;
+            cursor: pointer; white-space: nowrap; flex-shrink: 0; box-shadow: 0 4px 14px rgba(255, 202, 8, 0.4);
+            letter-spacing: 0.3px;
         }
         .pwa-close-btn {
-            background: rgba(255, 255, 255, 0.08); color: #9ca3af; border: 1px solid rgba(255, 255, 255, 0.14);
-            width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
-            font-size: 12px; font-weight: bold; cursor: pointer; flex-shrink: 0; padding: 0; line-height: 1;
+            background: rgba(255, 255, 255, 0.08); color: #d1d5db; border: 1px solid rgba(255, 255, 255, 0.16);
+            width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-size: 13px; font-weight: bold; cursor: pointer; flex-shrink: 0; padding: 0; line-height: 1;
         }
 
         /* İOS (İPHONE) MANUEL YÜKLEME MODALI CSS */
@@ -356,15 +357,31 @@
             .copy-instruction .arrow-up { width: 26px; height: 26px; margin-bottom: 2px; }
 
             .pwa-banner {
-                left: 10px; right: 66px; bottom: 10px; width: auto; max-width: none;
-                transform: none; padding: 8px 10px; gap: 8px; border-radius: 16px;
+                left: 10px;
+                right: 66px;
+                bottom: 12px;
+                width: auto;
+                max-width: none;
+                transform: none;
+                padding: 10px;
+                border-radius: 18px;
+                display: flex;
+                align-items: center;
+                gap: 8px;
             }
             .pwa-banner.hidden { transform: translateY(20px); }
-            .pwa-icon-box { width: 36px; height: 42px; border-radius: 9px; }
-            .pwa-icon-inner { width: 22px; height: 28px; border-radius: 5px; }
-            .pwa-title { font-size: 12.5px; }
-            .pwa-desc { font-size: 10px; }
-            .pwa-install-btn { padding: 8px 10px; font-size: 10.5px; border-radius: 10px; }
+            .pwa-icon-box { width: 38px; height: 38px; border-radius: 10px; }
+            .pwa-icon-inner { width: 22px; height: 26px; border-radius: 6px; }
+            .pwa-icon-inner svg { width: 14px; height: 14px; }
+            .pwa-title { font-size: 13px; margin: 0 0 2px 0; line-height: 1.15; }
+            .pwa-desc { font-size: 10.5px; line-height: 1.25; color: #e5e7eb; }
+            .pwa-install-btn {
+                padding: 9px 10px;
+                font-size: 11px;
+                border-radius: 11px;
+                white-space: nowrap;
+            }
+            .pwa-close-btn { width: 24px; height: 24px; font-size: 11px; }
 
             .about-wrap { padding: 40px 0; } 
             .about-box { 
