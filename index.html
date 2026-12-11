@@ -554,6 +554,20 @@
     </footer>
 
     <script>
+        let deferredPrompt = null;
+
+        if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+            navigator.serviceWorker.register('sw.js').catch(() => {});
+        }
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            if (typeof window.showPwaIfReady === 'function') {
+                window.showPwaIfReady();
+            }
+        });
+
         document.addEventListener("DOMContentLoaded", function() {
             
             function loop(s, t) {
@@ -635,12 +649,10 @@
             }
 
             /* =====================================================================
-               DOĞRUDAN UYGULAMA İNDİRME MANTIĞI (RENTECAR İLE BİREBİR)
+               HIZLANDIRILMIŞ DOĞRUDAN UYGULAMA İNDİRME MANTIĞI
                ===================================================================== */
-            let deferredPrompt = null;
             const pwaBanner = document.getElementById('pwaBanner');
 
-            // 1. Standalone (Zaten yüklü mü?) Kontrolü
             function standaloneMu() {
                 try {
                     return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
@@ -649,28 +661,18 @@
 
             const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 
-            // 2. Banner'ı Gösterme Mantığı
-            function checkPwaBanner() {
+            window.showPwaIfReady = function() {
                 if (!standaloneMu() && sessionStorage.getItem('pwa_closed') !== '1') {
                     if (pwaBanner) {
                         pwaBanner.classList.remove('hidden');
                     }
                 }
+            };
+
+            if (deferredPrompt || isIOS) {
+                window.showPwaIfReady();
             }
 
-            // 3. Android/PC için paket hazırlandığında yakala
-            window.addEventListener('beforeinstallprompt', (e) => {
-                e.preventDefault();
-                deferredPrompt = e;
-                checkPwaBanner(); 
-            });
-
-            // 4. iOS (iPhone) için direkt banner'ı göster (Paket gelmez çünkü)
-            if (isIOS) {
-                setTimeout(checkPwaBanner, 500);
-            }
-
-            // 5. Butona tıklandığında çalışacak Eylem
             window.triggerPWAInstall = function() {
                 if (isIOS && !standaloneMu()) {
                     const iosModal = document.getElementById('iosPwaModal');
@@ -709,13 +711,7 @@
                 deferredPrompt = null;
                 if(pwaBanner) pwaBanner.classList.add('hidden');
             });
-
-            if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
-                window.addEventListener('load', () => {
-                    navigator.serviceWorker.register('sw.js').catch(() => {});
-                });
-            }
-        }); // DOMContentLoaded sonu
+        });
 
         // Güvenlik Önlemleri
         document.addEventListener('contextmenu', function (e) { e.preventDefault(); });
